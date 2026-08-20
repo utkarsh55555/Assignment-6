@@ -10,3 +10,7 @@ const port = process.env.PORT || 3000;
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
+const { notFound, errorHandler } = require("./src/middlewares/errorHandler");
+
+app.use(notFound);       
+app.use(errorHandler);  
